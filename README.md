@@ -146,3 +146,16 @@ After completing this lab, you will:
 ✅ Structure projects for portability and collaboration
 
 These scripting and packaging skills are essential for building automation tools and working in modern Python development workflows.
+
+## Run the completed log generator
+
+From the lab directory, install the dependencies and run the script:
+
+```bash
+python -m pip install -r requirements.txt
+python lib/generate_log.py
+```
+
+The command fetches a sample post with `requests` and writes its title and body
+to `log_YYYYMMDD.txt`. The reusable `generate_log(data)` function can also be
+imported directly to write any list of entries.

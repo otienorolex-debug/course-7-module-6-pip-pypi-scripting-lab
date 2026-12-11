@@ -36,6 +36,15 @@ def test_generate_log_raises_error_on_invalid_input():
     with pytest.raises(ValueError):
         generate_log("This should be a list")
 
+def test_confirmation_includes_filename(capsys):
+    """Test that the confirmation message includes the generated filename."""
+    filename = generate_log([])
+    try:
+        assert filename in capsys.readouterr().out
+    finally:
+        if os.path.exists(filename):
+            os.remove(filename)
+
 def test_empty_log_list_creates_empty_file():
     """Test that passing an empty list still creates an empty log file."""
     filename = generate_log([])
